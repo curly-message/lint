@@ -1,5 +1,19 @@
 # Changelog
 
+### 1.0.1 (Unreleased)
+
+* **The lockfile resolves `curly-message-parser` 1.0.2**, in place of 1.0.0:
+  the command `cargo install --locked` builds carries it, as do the npm
+  package, the Python package, the Go module and the Composer package built
+  from this release. Its scan records the verdict of each opening in a slot
+  of its own rather than in a hash table, keeps the frame it is inside apart
+  from its stack, passes over the bytes of a message it does not act on in
+  one loop, and reads padding in ASCII off its bytes. What a message is read
+  as, and what is found in it, do not change; the parser's other changes
+  since 1.0.0 are to resolution, to `IcuIntl` and to its own suite, none of
+  which the linter uses. The crate still requires `curly-message-parser`
+  1.0.0 or a later 1.x, which a project's own lockfile settles.
+
 ## 1.0.0
 
 The first version: the linter for messages and catalogues of the Curly
