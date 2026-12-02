@@ -19,7 +19,7 @@ Rust crate
 [`curly-message-lint`](https://github.com/curly-message/lint/tree/main/rust),
 built for each platform below. It runs no Python and has no Python API, so it
 installs into any environment, whatever its Python. This version carries
-the command of `curly-message-lint` 1.0.0, and the
+the command of `curly-message-lint` 1.0.1, and the
 [changelog](https://github.com/curly-message/lint/blob/main/python/CHANGELOG.md)
 names the crate's version each release carries.
 
