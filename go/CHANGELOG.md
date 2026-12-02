@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.0.2 (Unreleased)
+
+The `curly-lint` command of the Rust crate
+`curly-message-lint` 1.0.1, which carries `curly-message-parser` 1.0.2 in
+place of 1.0.0. What the command reports does not change.
+
 ## 1.0.1
 
 The `curly-lint` command of the Rust crate `curly-message-lint` 1.0.0, as

@@ -20,7 +20,7 @@ native program: the binary of the Rust crate
 built for each platform below, and a launcher in Go that carries the one for
 the platform it is built for, keeps it in the user's cache directory and
 runs it. It has no Go API and requires no module. This version carries the
-command of `curly-message-lint` 1.0.0, and the
+command of `curly-message-lint` 1.0.1, and the
 [changelog](https://github.com/curly-message/lint/blob/main/go/CHANGELOG.md)
 names the crate's version each release carries.
 
