@@ -190,7 +190,8 @@ jobs:
 
   # The launcher as a project gets it: installed by the go command from a
   # proxy that serves the module, by the oldest Go the module states and by
-  # the newest, on each platform it holds a command for.
+  # the newest, on each platform it holds a command for. GitHub places few
+  # macOS jobs at once, so macOS runs the newest alone.
   Shipped:
     needs: Module
     runs-on: ${{ matrix.runner }}
@@ -200,6 +201,9 @@ jobs:
       matrix:
         runner: [ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-latest, windows-latest, windows-11-arm]
         go: ['1.24', stable]
+        exclude:
+          - { runner: macos-15-intel, go: '1.24' }
+          - { runner: macos-latest, go: '1.24' }
     defaults:
       run:
         shell: bash

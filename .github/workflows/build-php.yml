@@ -199,8 +199,9 @@ jobs:
 
   # The launcher as a project gets it: installed by Composer from a
   # repository that serves the package's archive, on each platform it holds a
-  # command for and on each PHP it states. macOS runs the oldest and the
-  # newest, and Windows on ARM, where PHP is the x86-64 build, the newest.
+  # command for and on each PHP it states. GitHub places few macOS jobs at
+  # once, so macOS runs the newest alone, and so does Windows on ARM, where
+  # PHP is the x86-64 build.
   Shipped:
     needs: Package
     runs-on: ${{ matrix.runner }}
@@ -211,9 +212,7 @@ jobs:
         runner: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
         php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         include:
-          - { runner: macos-15-intel, php: '8.2' }
           - { runner: macos-15-intel, php: '8.6' }
-          - { runner: macos-latest, php: '8.2' }
           - { runner: macos-latest, php: '8.6' }
           - { runner: windows-11-arm, php: '8.6' }
     defaults:
