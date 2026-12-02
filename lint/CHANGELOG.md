@@ -1,5 +1,16 @@
 # Changelog
 
+### 1.0.1 (Unreleased)
+
+* **The core carries `curly-message-parser` 1.0.2**, in place of 1.0.0. Its
+  scan records the verdict of each opening in a slot of its own rather than
+  in a hash table, keeps the frame it is inside apart from its stack, passes
+  over the bytes of a message it does not act on in one loop, and reads
+  padding in ASCII off its bytes. What a message is read as, and what is
+  found in it, do not change; the parser's other changes since 1.0.0 are to
+  resolution, to `IcuIntl` and to its own suite, none of which the linter
+  uses.
+
 ## 1.0.0
 
 The first version: a linter for messages and catalogues of the Curly Message
