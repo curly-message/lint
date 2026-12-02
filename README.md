@@ -209,8 +209,9 @@ the go command fetches the module from a git repository of the tree, as the
 module proxy fetches it from the mirror, which gives the zip a release
 serves and its `h1:` sum. The build lints that tree, writes the benchmark of
 that module into `BENCH.md`, and on each platform, with Go 1.24 and with the
-newest, installs the launcher from a proxy of the packed module, runs its
-tests from the module cache and holds the installed command to `cli.rs`.
+newest (on macOS the newest alone), installs the launcher from a proxy of the
+packed module, runs its tests from the module cache and holds the installed
+command to `cli.rs`.
 
 The release job takes the six commands whose digests the build recorded,
 commits the version and `go/BENCH.md` and tags (`go-v1.1.0`) here, and makes
@@ -265,8 +266,8 @@ with the launcher by `php/pack.sh`: the archive of the tree's tag, as GitHub
 serves the mirror's to Composer, in a Composer repository of that one
 version, which Composer installs from. The build lints that tree, writes the
 benchmark of that package into `BENCH.md`, and on each platform, with each
-PHP from 8.2 to the newest (on macOS the two ends, on Windows on ARM the
-newest), installs the package from that repository, as Composer unpacks it
+PHP from 8.2 to the newest (on macOS and on Windows on ARM the newest
+alone), installs the package from that repository, as Composer unpacks it
 by default and, but on Windows, as it unpacks it with PHP's own zip, runs
 the launcher's tests over each install and, on the oldest PHP and the
 newest, holds the installed command to `cli.rs`.
