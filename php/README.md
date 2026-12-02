@@ -20,7 +20,7 @@ program: the binary of the Rust crate
 built for each platform below, and a launcher in PHP, one file, that runs
 the one for the platform PHP runs on. It has no PHP API, requires no package
 and no extension, and loads nothing into a project's autoloader. This
-version carries the command of `curly-message-lint` 1.0.0, and the
+version carries the command of `curly-message-lint` 1.0.1, and the
 [changelog](https://github.com/curly-message/lint/blob/main/php/CHANGELOG.md)
 names the crate's version each release carries.
 
