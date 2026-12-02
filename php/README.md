@@ -42,9 +42,7 @@ composer require --dev curly-message/lint
 vendor/bin/curly-lint "locales/{locale}/{namespace}.json"
 ```
 
-It takes PHP 8.2 or newer. While the package has no stable version, Composer
-installs a release candidate only where it is asked for one:
-`composer require --dev "curly-message/lint:^1.0@RC"`.
+It takes PHP 8.2 or newer.
 
 The package holds the command for each of:
 
@@ -66,8 +64,7 @@ as `linux32` runs it, where it reports `i686`. PHP has no build for Windows
 on ARM64, so the package holds no command for it.
 
 The archive Composer downloads holds all five commands, about 2.5 MB, and
-about 6 MB unpacked. The file names are those of this release candidate, and
-may change before 1.0.0.
+about 6 MB unpacked.
 
 ## How the command runs
 
