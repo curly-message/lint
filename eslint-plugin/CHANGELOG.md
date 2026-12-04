@@ -1,6 +1,6 @@
 # Changelog
 
-### 1.0.1 (Unreleased)
+## 1.0.1
 
 * **`@curly-message/lint` 1.0.1**, pinned exactly, whose core carries
   `curly-message-parser` 1.0.2 in place of 1.0.0. What a rule reports does
