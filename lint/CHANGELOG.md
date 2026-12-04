@@ -1,6 +1,6 @@
 # Changelog
 
-### 1.0.1 (Unreleased)
+## 1.0.1
 
 * **The core carries `curly-message-parser` 1.0.2**, in place of 1.0.0. Its
   scan records the verdict of each opening in a slot of its own rather than
