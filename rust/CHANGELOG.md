@@ -1,6 +1,6 @@
 # Changelog
 
-### 1.0.1 (Unreleased)
+## 1.0.1
 
 * **The lockfile resolves `curly-message-parser` 1.0.2**, in place of 1.0.0:
   the command `cargo install --locked` builds carries it, as do the npm
