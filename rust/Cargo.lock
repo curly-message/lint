@@ -159,9 +159,9 @@ dependencies = [
 
 [[package]]
 name = "curly-message-parser"
-version = "1.0.0"
+version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54c8c7ea1e67603823e6be2288d6d7aa71889206d3d05c171534bf96908d2b95"
+checksum = "107622d93c78ddc43ea235f399a925d5bb2cd8b79d9b318b2112b3e1215095f3"
 
 [[package]]
 name = "digest"
