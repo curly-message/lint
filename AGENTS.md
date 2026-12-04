@@ -113,7 +113,7 @@ Tech stack — **ground truth, do not assume otherwise**:
 
 | | |
 |---|---|
-| Packages | `@curly-message/lint` and `@curly-message/eslint-plugin`, released, `1.0.0`; the first version of each, the prerelease `1.0.0-next.0`, was published by hand |
+| Packages | `@curly-message/lint` and `@curly-message/eslint-plugin`, released, `1.0.1`; the first version of each, the prerelease `1.0.0-next.0`, was published by hand |
 | Language | TypeScript, ESM only |
 | Package manager | npm 11, workspaces |
 | Build | tsup |
@@ -128,7 +128,7 @@ Tech stack of `rust/` — **ground truth, do not assume otherwise**:
 
 | | |
 |---|---|
-| Package | `curly-message-lint`, a library and the `curly-lint` binary, released, `1.0.0`; the first version, the prerelease `1.0.0-next.0`, was published by hand |
+| Package | `curly-message-lint`, a library and the `curly-lint` binary, released, `1.0.1`; the first version, the prerelease `1.0.0-next.0`, was published by hand |
 | Language | Rust, edition 2024, no `unsafe`: the workspace forbids it, and `wasm/` alone denies it in its place, so that `wasm/src/abi.rs` can allow what an export and an import are written with |
 | Toolchains | Rust 1.88 and stable, on Linux, macOS and Windows; the library without `cldr` also builds for `wasm32-unknown-unknown` |
 | Tests | `cargo test`; the fixture runner through `libtest-mimic`, a case a test |
@@ -141,7 +141,7 @@ Tech stack of `python/` — **ground truth, do not assume otherwise**:
 
 | | |
 |---|---|
-| Package | `curly-message-lint` on PyPI, the `curly-lint` command alone, no Python API; released, `1.0.0`; the first version, the release candidate `1.0.0rc0`, was published by the workflow through a trusted publisher registered beforehand. Its own version line; the README and the changelog name the crate release each version carries |
+| Package | `curly-message-lint` on PyPI, the `curly-lint` command alone, no Python API; released, `1.0.1`; the first version, the release candidate `1.0.0rc0`, was published by the workflow through a trusted publisher registered beforehand. Its own version line; the README and the changelog name the crate release each version carries |
 | Build | maturin (`bindings = "bin"`, the crate's manifest, `--locked`), hash-pinned with `ziglang` in `build-constraints.txt`, through `build.py`, which writes this machine's paths as names unless `RUSTFLAGS` or `CARGO_ENCODED_RUSTFLAGS` is set; the C runtime linked statically on Windows, by the `config` of `pyproject.toml`, which a build from the sdist reads too; one named stable Rust in `build.yml` |
 | Platforms | a wheel each for `manylinux_2_17` (zig) and `musllinux_1_2` on x86-64 and ARM64, `macosx_10_12_x86_64`, `macosx_11_0_arm64`, `win_amd64` and `win_arm64`, tagged `py3-none`, with no `requires-python`; the sdist, built by Rust 1.88 or newer |
 | Tests | on each platform's leg: `tests/dist.py` on what the build wrote (a Windows command that imports a C runtime DLL fails it), the crate's `cargo test` for that target, and `rust/tests/cli.rs` against the command the wheel installs through pip (on Alpine for musl); the sdist built on Rust 1.88 and held to `cli.rs` |
@@ -152,7 +152,7 @@ Tech stack of `go/` — **ground truth, do not assume otherwise**:
 
 | | |
 |---|---|
-| Module | `github.com/curly-message/lint-go`, one package, `cmd/curly-lint`, the `curly-lint` command alone, no Go API; released, `v1.0.1`; the first version, the prerelease `v1.0.0-next.0`, was cut by the workflow, whose tag on the mirror is the release. Its own version line, below `v2`; the README and the changelog name the crate release each version carries |
+| Module | `github.com/curly-message/lint-go`, one package, `cmd/curly-lint`, the `curly-lint` command alone, no Go API; released, `v1.0.2`; the first version, the prerelease `v1.0.0-next.0`, was cut by the workflow, whose tag on the mirror is the release. Its own version line, below `v2`; the README and the changelog name the crate release each version carries |
 | Language | Go 1.24+, the first with a `tool` line in `go.mod`; the standard library alone |
 | Build | none here: `pack.sh` puts the commands beside the launcher in a git repository of its own and has the go command fetch it, as the proxy fetches the mirror, which writes the module's zip and its `h1:` sum; the commands are those of the wheels `build.yml` builds, for Linux the ones linked statically against musl |
 | Platforms | `linux`, `darwin` and `windows` on `amd64` and `arm64`; built for any other, Android and iOS among them, the launcher holds no command, says so and exits 2 |
@@ -166,7 +166,7 @@ Tech stack of `php/` — **ground truth, do not assume otherwise**:
 
 | | |
 |---|---|
-| Package | `curly-message/lint` for Composer, the `curly-lint` command alone, no PHP API and nothing for an autoloader; released, `1.0.0`; the first version, the release candidate `1.0.0-RC.0`, was cut by the workflow, and its mirror submitted to Packagist by hand while that run waited. Its own version line, release candidates `X.Y.Z-RC.N`; the README and the changelog name the crate release each version carries |
+| Package | `curly-message/lint` for Composer, the `curly-lint` command alone, no PHP API and nothing for an autoloader; released, `1.0.1`; the first version, the release candidate `1.0.0-RC.0`, was cut by the workflow, and its mirror submitted to Packagist by hand while that run waited. Its own version line, release candidates `X.Y.Z-RC.N`; the README and the changelog name the crate release each version carries |
 | Language | PHP 8.2+, one file, `bin/curly-lint`, with `declare(strict_types=1)`; no extension |
 | Build | none here: `pack.sh` puts the commands beside the launcher in a git repository of its own, archives its tag as GitHub serves the mirror's to Composer, and has Composer install that archive from a Composer repository of the one version; the commands are those of the wheels `build.yml` builds, for Linux the ones linked statically against musl |
 | Platforms | Linux and macOS on x86-64 and ARM64, Windows on x86-64, each command named by what PHP reports there, `commands/curly-lint-<PHP_OS_FAMILY>-<php_uname('m')>`, `.exe` on Windows; on any other the launcher holds no command, says so and exits 2 |
