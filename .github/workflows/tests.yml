@@ -13,13 +13,14 @@ on:
   workflow_call:
 
 jobs:
-  # GitHub places few macOS jobs at once, so macOS runs the newest Node alone.
+  # GitHub places few macOS jobs at once, so a pull request runs none and waits
+  # for none, and macOS runs the newest Node alone.
   Tests:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         node-version: [22, 24]
-        os: [ubuntu-latest, windows-latest, macOS-latest]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "windows-latest", "macOS-latest"]') }}
         exclude:
           - { os: macOS-latest, node-version: 22 }
 
@@ -126,8 +127,9 @@ jobs:
 
   # The Rust crate. Debug builds, on each stated toolchain and system, with
   # the plural rules the crate carries and without them. GitHub places few
-  # macOS jobs at once, so macOS runs the newest toolchain alone, and with the
-  # plural rules alone; Linux and Windows run each toolchain both ways.
+  # macOS jobs at once, so a pull request runs none, and macOS runs the newest
+  # toolchain alone, and with the plural rules alone; Linux and Windows run
+  # each toolchain both ways.
   Rust:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -135,7 +137,7 @@ jobs:
       fail-fast: false
       matrix:
         toolchain: ['1.88', stable]
-        os: [ubuntu-latest, windows-latest, macOS-latest]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "windows-latest", "macOS-latest"]') }}
         features: ['', --no-default-features]
         exclude:
           - { os: macOS-latest, features: --no-default-features }

@@ -3,7 +3,7 @@ name: Python build
 # The Python package's wheels, one built and tested on each platform it is
 # published for, and its sdist, built beside the first and tested by building
 # the command from it. The tests and the publish workflow both call it, so
-# what is published is built and tested as every pull request's build is.
+# what is published is built and tested as each change on main is.
 # Each wheel is built on the one stable Rust named below, raised by a pull
 # request; the sdist is tested on the oldest Rust the crate states.
 on:
@@ -37,21 +37,26 @@ env:
   RUST: 1.100.0
 
 jobs:
+  # GitHub places few macOS jobs at once, so a pull request builds neither of
+  # the two macOS wheels; every other event builds all eight.
   Build:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-latest, tag: manylinux2014_x86_64.manylinux_2_17_x86_64, args: --zig --compatibility manylinux_2_17, sdist: true }
-          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, tag: manylinux2014_aarch64.manylinux_2_17_aarch64, args: --zig --compatibility manylinux_2_17 }
-          - { target: x86_64-unknown-linux-musl, runner: ubuntu-latest, tag: musllinux_1_2_x86_64, args: --compatibility musllinux_1_2 }
-          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, tag: musllinux_1_2_aarch64, args: --compatibility musllinux_1_2 }
-          - { target: x86_64-apple-darwin, runner: macos-15-intel, tag: macosx_10_12_x86_64 }
-          - { target: aarch64-apple-darwin, runner: macos-latest, tag: macosx_11_0_arm64 }
-          - { target: x86_64-pc-windows-msvc, runner: windows-latest, tag: win_amd64 }
-          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm, tag: win_arm64 }
+        include: >-
+          ${{ fromJSON(format('[{0}{1}]', '
+          { "target": "x86_64-unknown-linux-gnu", "runner": "ubuntu-latest", "tag": "manylinux2014_x86_64.manylinux_2_17_x86_64", "args": "--zig --compatibility manylinux_2_17", "sdist": true },
+          { "target": "aarch64-unknown-linux-gnu", "runner": "ubuntu-24.04-arm", "tag": "manylinux2014_aarch64.manylinux_2_17_aarch64", "args": "--zig --compatibility manylinux_2_17" },
+          { "target": "x86_64-unknown-linux-musl", "runner": "ubuntu-latest", "tag": "musllinux_1_2_x86_64", "args": "--compatibility musllinux_1_2" },
+          { "target": "aarch64-unknown-linux-musl", "runner": "ubuntu-24.04-arm", "tag": "musllinux_1_2_aarch64", "args": "--compatibility musllinux_1_2" },
+          { "target": "x86_64-pc-windows-msvc", "runner": "windows-latest", "tag": "win_amd64" },
+          { "target": "aarch64-pc-windows-msvc", "runner": "windows-11-arm", "tag": "win_arm64" }
+          ', github.event_name != 'pull_request' && ',
+          { "target": "x86_64-apple-darwin", "runner": "macos-15-intel", "tag": "macosx_10_12_x86_64" },
+          { "target": "aarch64-apple-darwin", "runner": "macos-latest", "tag": "macosx_11_0_arm64" }
+          ' || '')) }}
     defaults:
       run:
         shell: bash
