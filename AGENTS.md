@@ -112,9 +112,10 @@ JavaScript package, which runs the crate compiled to WebAssembly.
   command is no test, and in a release and by hand runs on both macOS
   architectures.
   A job GitHub never places ends cancelled with no runner and no step:
-  `rerun.yml` re-runs the failed jobs of a test workflow's first attempt
-  once, where every job that neither succeeded nor was skipped is such a
-  job, and leaves alone a run with one that ran.
+  `rerun.yml` re-runs the failed jobs of a test or publish workflow's first
+  attempt once, where every job that neither succeeded nor was skipped is
+  such a job, and leaves alone a run with one that ran and a release whose
+  `release` job was reached.
 - Issues live in the family's
   [shared tracker](https://github.com/curly-message/spec/issues).
 
