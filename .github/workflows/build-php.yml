@@ -45,7 +45,7 @@ env:
 
 jobs:
   # A wheel per platform, each holding the command built and tested there.
-  # Outside a pull request the package takes five of the eight: for Linux the
+  # In a release and by hand the package takes five of the eight: for Linux the
   # ones linked statically against musl, which run beside any C library, and
   # for Windows the x86-64 one, which Windows on ARM runs too.
   Commands:
@@ -111,8 +111,8 @@ jobs:
       # A wheel holds the command as its one script. Each is read out of the
       # one wheel its leg uploaded, under the name the launcher builds from
       # what PHP calls that platform.
-      # On a pull request, which builds no wheel for macOS, a line of text
-      # stands in for each of its two commands.
+      # On a pull request and a push, which build no wheel for macOS, a line of
+      # text stands in for each of its two commands.
       - name: Take the commands
         id: commands
         env:
@@ -120,8 +120,8 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/commands"
           while read -r target name; do
-            if [ "$GITHUB_EVENT_NAME" = pull_request ] && [[ "$target" = *-apple-darwin ]]; then
-              echo "No command: a pull request builds none for macOS." > "$RUNNER_TEMP/commands/$name"
+            if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [[ "$target" = *-apple-darwin ]]; then
+              echo "No command: only a release and a run by hand build one for macOS." > "$RUNNER_TEMP/commands/$name"
               continue
             fi
             wheels=("$RUNNER_TEMP/wheels/$ARTIFACTS-$target"/*.whl)
@@ -207,8 +207,8 @@ jobs:
   # The launcher as a project gets it: installed by Composer from a
   # repository that serves the package's archive, on each platform it holds a
   # command for and on each PHP it states. GitHub places few macOS jobs at
-  # once, so a pull request runs none, and macOS runs the newest alone, as
-  # does Windows on ARM, where PHP is the x86-64 build.
+  # once, so they run before a release and by hand alone, and macOS runs the
+  # newest alone, as does Windows on ARM, where PHP is the x86-64 build.
   Shipped:
     needs: Package
     runs-on: ${{ matrix.runner }}
@@ -219,7 +219,7 @@ jobs:
         runner: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
         php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         include: >-
-          ${{ fromJSON(github.event_name == 'pull_request' && '[{ "runner": "windows-11-arm", "php": "8.6" }]' ||
+          ${{ fromJSON(github.event_name != 'workflow_dispatch' && '[{ "runner": "windows-11-arm", "php": "8.6" }]' ||
           '[{ "runner": "macos-15-intel", "php": "8.6" }, { "runner": "macos-latest", "php": "8.6" }, { "runner": "windows-11-arm", "php": "8.6" }]') }}
     defaults:
       run:

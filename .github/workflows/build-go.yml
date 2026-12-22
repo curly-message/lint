@@ -45,7 +45,7 @@ env:
 
 jobs:
   # A wheel per platform, each holding the command built and tested there.
-  # Outside a pull request the module takes six of the eight: for Linux the
+  # In a release and by hand the module takes six of the eight: for Linux the
   # ones linked statically against musl, which run beside any C library.
   Commands:
     uses: ./.github/workflows/build.yml
@@ -109,8 +109,8 @@ jobs:
 
       # A wheel holds the command as its one script. Each is read out of the
       # one wheel its leg uploaded, under the name the launcher embeds it by.
-      # On a pull request, which builds no wheel for macOS, a line of text
-      # stands in for each of its two commands.
+      # On a pull request and a push, which build no wheel for macOS, a line of
+      # text stands in for each of its two commands.
       - name: Take the commands
         id: commands
         env:
@@ -118,8 +118,8 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/commands"
           while read -r target name; do
-            if [ "$GITHUB_EVENT_NAME" = pull_request ] && [[ "$target" = *-apple-darwin ]]; then
-              echo "No command: a pull request builds none for macOS." > "$RUNNER_TEMP/commands/$name"
+            if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [[ "$target" = *-apple-darwin ]]; then
+              echo "No command: only a release and a run by hand build one for macOS." > "$RUNNER_TEMP/commands/$name"
               continue
             fi
             wheels=("$RUNNER_TEMP/wheels/$ARTIFACTS-$target"/*.whl)
@@ -199,8 +199,8 @@ jobs:
   # The launcher as a project gets it: installed by the go command from a
   # proxy that serves the module, by the oldest Go the module states and by
   # the newest, on each platform it holds a command for. GitHub places few
-  # macOS jobs at once, so a pull request runs none, and macOS runs the newest
-  # alone.
+  # macOS jobs at once, so they run before a release and by hand alone, and
+  # macOS runs the newest alone.
   Shipped:
     needs: Module
     runs-on: ${{ matrix.runner }}
@@ -208,7 +208,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "ubuntu-24.04-arm", "windows-latest", "windows-11-arm"]' || '["ubuntu-latest", "ubuntu-24.04-arm", "macos-15-intel", "macos-latest", "windows-latest", "windows-11-arm"]') }}
+        runner: ${{ fromJSON(github.event_name != 'workflow_dispatch' && '["ubuntu-latest", "ubuntu-24.04-arm", "windows-latest", "windows-11-arm"]' || '["ubuntu-latest", "ubuntu-24.04-arm", "macos-15-intel", "macos-latest", "windows-latest", "windows-11-arm"]') }}
         go: ['1.24', stable]
         exclude:
           - { runner: macos-15-intel, go: '1.24' }

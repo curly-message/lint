@@ -3,8 +3,8 @@ name: Python tests
 # The Python package, built and tested on each platform it is published for
 # by `build.yml`. Filtered by path, since so many builds are more than a change
 # to neither the package nor the crate it carries should wait on; so it is
-# never a required check. On a pull request, macOS is left out. The publish
-# workflow calls it.
+# never a required check. A pull request and a push leave macOS out. The
+# publish workflow calls it.
 on:
   push:
     branches: [main]

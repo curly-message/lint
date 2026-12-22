@@ -3,8 +3,8 @@ name: Go tests
 # The Go module, packed and tested on each platform it holds a command for
 # by `build-go.yml`, over the wheels `build.yml` builds there. Filtered by
 # path, since it builds each platform's command and installs the launcher on
-# each twice; so it is never a required check. On a pull
-# request, macOS is left out. The publish workflow calls it.
+# each twice; so it is never a required check. A pull request and a push leave
+# macOS out. The publish workflow calls it.
 on:
   push:
     branches: [main]
