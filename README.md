@@ -48,11 +48,17 @@ Issues are filed in the family's shared tracker,
 counts, such as what linting a catalogue reads of it, sizes, and times. A PR
 that touches a workspace is benchmarked against its base by `bench.yml`,
 which posts a table per workspace on the PR (a PR from a fork finds it in the
-job's summary). A count that grew, a row gone missing or changing kind, or a
-row that fails on the base fails the check unless the PR carries the
-`bench-accepted` label; adding or removing the label runs it again. The
-crate, the Python package, the Go module and the Composer package are
-measured the same way, by the commands their READMEs name.
+job's summary). The crate, the Python package, the Go module and the Composer
+package are measured the same way, by the commands their READMEs name.
+
+A time is marked `slower` or `faster` where two measurements in a row find it
+so, by a difference significant at 99% and over 3%, and `noise` otherwise. A
+count is the lowest of four readings, and `noise` where the lowest is the same
+on both sides and another reading is not. A count that grew, a time `slower`
+by over 10%, a row gone missing or changing kind, or a row that fails on the
+base fails the check unless the PR carries the `bench-accepted` label, and
+such a PR says which rows are slower or grew, and why; adding or removing the
+label runs it again.
 
 ## Releasing
 
