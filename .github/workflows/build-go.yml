@@ -44,9 +44,9 @@ env:
   MODULE: github.com/curly-message/lint-go
 
 jobs:
-  # A wheel per platform, each holding the command built and tested there. The
-  # module takes six of the eight: for Linux the ones linked statically
-  # against musl, which run beside any C library.
+  # A wheel per platform, each holding the command built and tested there.
+  # Outside a pull request the module takes six of the eight: for Linux the
+  # ones linked statically against musl, which run beside any C library.
   Commands:
     uses: ./.github/workflows/build.yml
     with:
@@ -153,8 +153,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       # The formatting and lint contract, on the tree a release serves, where
-      # every platform's command is there to embed: each platform the module
-      # names, and two it does not, which build the launcher that says so.
+      # every platform's command, or what stands in for it, is there to embed:
+      # each platform the module names, and two it does not, which build the
+      # launcher that says so.
       - name: Lint
         working-directory: ${{ runner.temp }}/module/tree
         env:

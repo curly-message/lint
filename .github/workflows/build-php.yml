@@ -44,10 +44,10 @@ env:
   PACKAGE: curly-message/lint
 
 jobs:
-  # A wheel per platform, each holding the command built and tested there. The
-  # package takes five of the eight: for Linux the ones linked statically
-  # against musl, which run beside any C library, and for Windows the x86-64
-  # one, which Windows on ARM runs too.
+  # A wheel per platform, each holding the command built and tested there.
+  # Outside a pull request the package takes five of the eight: for Linux the
+  # ones linked statically against musl, which run beside any C library, and
+  # for Windows the x86-64 one, which Windows on ARM runs too.
   Commands:
     uses: ./.github/workflows/build.yml
     with:
