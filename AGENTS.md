@@ -96,19 +96,20 @@ JavaScript package, which runs the crate compiled to WebAssembly.
 - **The lockfile is written with npm 11** (`npx npm@11 install`). npm 10 fails
   to resolve the workspaces' peer dependencies, though it installs from the
   lockfile (`npm ci`) as CI's Node 22 does.
-- **A pull request runs no macOS job.** GitHub places few macOS jobs at
-  once, so they run on a push to `main`; in a release's tests and build,
-  before anything is published; and by hand on any branch, from a workflow's
+- **Neither a pull request nor a push runs a macOS job.** GitHub places few
+  macOS jobs at once and cancels one it finds no runner for, which turns a
+  run red that no test failed. So they run in a release's tests and build,
+  before anything is published, and by hand on any branch, from a workflow's
   own `workflow_dispatch`. Run them by hand for a change that may behave
   otherwise on macOS: the stack, the file system, the native command. On a
-  pull request the Go module and the Composer package are packed with a line
-  of text in place of each macOS command. Windows stays on every pull
-  request: its jobs are placed, and find what Linux does not.
+  pull request and a push the Go module and the Composer package are packed
+  with a line of text in place of each macOS command. Windows stays on every
+  pull request: its jobs are placed, and find what Linux does not.
 - **macOS runs the newest of each test matrix.** On macOS a test workflow runs
   only the newest version of each runtime or toolchain, and one variant of an
   axis Linux runs both ways (Rust with `cldr`); Linux and Windows run the
   whole matrix. A release's test run is the same. The build of each platform's
-  command is no test, and outside a pull request runs on both macOS
+  command is no test, and in a release and by hand runs on both macOS
   architectures.
   A job GitHub never places ends cancelled with no runner and no step:
   `rerun.yml` re-runs the failed jobs of a test workflow's first attempt
@@ -152,7 +153,7 @@ Tech stack of `python/` — **ground truth, do not assume otherwise**:
 | Package | `curly-message-lint` on PyPI, the `curly-lint` command alone, no Python API; released, `1.0.1`; the first version, the release candidate `1.0.0rc0`, was published by the workflow through a trusted publisher registered beforehand. Its own version line; the README and the changelog name the crate release each version carries |
 | Build | maturin (`bindings = "bin"`, the crate's manifest, `--locked`), hash-pinned with `ziglang` in `build-constraints.txt`, through `build.py`, which writes this machine's paths as names unless `RUSTFLAGS` or `CARGO_ENCODED_RUSTFLAGS` is set; the C runtime linked statically on Windows, by the `config` of `pyproject.toml`, which a build from the sdist reads too; one named stable Rust in `build.yml` |
 | Platforms | a wheel each for `manylinux_2_17` (zig) and `musllinux_1_2` on x86-64 and ARM64, `macosx_10_12_x86_64`, `macosx_11_0_arm64`, `win_amd64` and `win_arm64`, tagged `py3-none`, with no `requires-python`; the sdist, built by Rust 1.88 or newer |
-| Tests | on each platform's leg (macOS not on a pull request): `tests/dist.py` on what the build wrote (a Windows command that imports a C runtime DLL fails it), the crate's `cargo test` for that target, and `rust/tests/cli.rs` against the command the wheel installs through pip (on Alpine for musl); the sdist built on Rust 1.88 and held to `cli.rs` |
+| Tests | on each platform's leg (macOS in a release and by hand alone): `tests/dist.py` on what the build wrote (a Windows command that imports a C runtime DLL fails it), the crate's `cargo test` for that target, and `rust/tests/cli.rs` against the command the wheel installs through pip (on Alpine for musl); the sdist built on Rust 1.88 and held to `cli.rs` |
 | Licenses | `LICENSE` and `THIRD-PARTY-NOTICES.md` in every wheel, the notices held by `tests/dist.py` to the SBOM maturin writes: a crate the binary gains is a row there |
 | CI | `tests-python.yml` (calls `build.yml`, filtered by path, so never a required check), the `python` leg of `bench.yml`, `publish-python.yml` |
 
@@ -164,7 +165,7 @@ Tech stack of `go/` — **ground truth, do not assume otherwise**:
 | Language | Go 1.24+, the first with a `tool` line in `go.mod`; the standard library alone |
 | Build | none here: `pack.sh` puts the commands beside the launcher in a git repository of its own and has the go command fetch it, as the proxy fetches the mirror, which writes the module's zip and its `h1:` sum; the commands are those of the wheels `build.yml` builds, for Linux the ones linked statically against musl |
 | Platforms | `linux`, `darwin` and `windows` on `amd64` and `arm64`; built for any other, Android and iOS among them, the launcher holds no command, says so and exits 2 |
-| Tests | `go test`, in `build-go.yml`, on each platform and on Go 1.24 and stable (on macOS stable alone, and not on a pull request), of the module as the go command installs it from a proxy of the packed tree: the launcher's own tests from the module cache, `rust/tests/cli.rs` against the installed launcher, and on Linux a run in Alpine beside the runner's glibc |
+| Tests | `go test`, in `build-go.yml`, on each platform and on Go 1.24 and stable (on macOS stable alone, in a release and by hand), of the module as the go command installs it from a proxy of the packed tree: the launcher's own tests from the module cache, `rust/tests/cli.rs` against the installed launcher, and on Linux a run in Alpine beside the runner's glibc |
 | Lint | `gofmt`, `go vet` for each platform and two the module holds no command for, `go mod tidy -diff`, ASCII-only `.go`, all run by `build-go.yml`'s Module job on the packed tree |
 | Runtime dependencies | none: the module requires no module |
 | Licenses | `LICENSE`, a copy of the root's, and `THIRD-PARTY-NOTICES.md` in the module, both held by `tests.yml`: the notices to the rows and the texts of the Python package's, so a crate the binary gains is a row in both |
@@ -178,7 +179,7 @@ Tech stack of `php/` — **ground truth, do not assume otherwise**:
 | Language | PHP 8.2+, one file, `bin/curly-lint`, with `declare(strict_types=1)`; no extension |
 | Build | none here: `pack.sh` puts the commands beside the launcher in a git repository of its own, archives its tag as GitHub serves the mirror's to Composer, and has Composer install that archive from a Composer repository of the one version; the commands are those of the wheels `build.yml` builds, for Linux the ones linked statically against musl |
 | Platforms | Linux and macOS on x86-64 and ARM64, Windows on x86-64, each command named by what PHP reports there, `commands/curly-lint-<PHP_OS_FAMILY>-<php_uname('m')>`, `.exe` on Windows; on any other the launcher holds no command, says so and exits 2 |
-| Tests | `tests/launcher.php`, in the standard library alone, in `build-php.yml`, over the package as Composer installs it from the packed archive: on Linux and Windows with each PHP from 8.2 to 8.6, on macOS (not on a pull request) and on Windows on ARM with the newest; on Linux and macOS over a second install, unpacked by ext-zip, which loses each file's mode; `rust/tests/cli.rs` against the installed launcher on the oldest and the newest (on macOS the newest), and on Linux a run in Alpine beside the runner's glibc |
+| Tests | `tests/launcher.php`, in the standard library alone, in `build-php.yml`, over the package as Composer installs it from the packed archive: on Linux and Windows with each PHP from 8.2 to 8.6, on macOS (in a release and by hand alone) and on Windows on ARM with the newest; on Linux and macOS over a second install, unpacked by ext-zip, which loses each file's mode; `rust/tests/cli.rs` against the installed launcher on the oldest and the newest (on macOS the newest), and on Linux a run in Alpine beside the runner's glibc |
 | Lint | php-cs-fixer and PHPStan at level max, from `tools/qa/` (its own `composer.lock`, for PHP 8.2), `composer validate --strict`, ASCII-only `bin/curly-lint` and `tests/*.php`, all run by `build-php.yml`'s Package job on the packed tree |
 | Runtime dependencies | none: the package requires PHP alone |
 | Licenses | `LICENSE`, a copy of the root's, and `THIRD-PARTY-NOTICES.md` in the package, both held by `tests.yml`: the notices to the rows and the texts of the Python package's, so a crate the binary gains is a row in each |

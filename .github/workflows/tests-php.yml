@@ -3,8 +3,8 @@ name: PHP tests
 # The Composer package, packed and tested on each platform it holds a command
 # for by `build-php.yml`, over the wheels `build.yml` builds there. Filtered
 # by path, since it builds each platform's command and installs the package
-# on each PHP of each; so it is never a required check. On a pull request,
-# macOS is left out. The publish workflow calls it.
+# on each PHP of each; so it is never a required check. A pull request and a
+# push leave macOS out. The publish workflow calls it.
 on:
   push:
     branches: [main]

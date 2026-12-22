@@ -37,8 +37,9 @@ env:
   RUST: 1.100.0
 
 jobs:
-  # GitHub places few macOS jobs at once, so a pull request builds neither of
-  # the two macOS wheels; every other event builds all eight.
+  # GitHub places few macOS jobs at once, so a pull request and a push build
+  # neither of the two macOS wheels; a release and a run by hand build all
+  # eight.
   Build:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
@@ -53,7 +54,7 @@ jobs:
           { "target": "aarch64-unknown-linux-musl", "runner": "ubuntu-24.04-arm", "tag": "musllinux_1_2_aarch64", "args": "--compatibility musllinux_1_2" },
           { "target": "x86_64-pc-windows-msvc", "runner": "windows-latest", "tag": "win_amd64" },
           { "target": "aarch64-pc-windows-msvc", "runner": "windows-11-arm", "tag": "win_arm64" }
-          ', github.event_name != 'pull_request' && ',
+          ', github.event_name == 'workflow_dispatch' && ',
           { "target": "x86_64-apple-darwin", "runner": "macos-15-intel", "tag": "macosx_10_12_x86_64" },
           { "target": "aarch64-apple-darwin", "runner": "macos-latest", "tag": "macosx_11_0_arm64" }
           ' || '')) }}
