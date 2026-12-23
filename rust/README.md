@@ -37,8 +37,8 @@ adds the library. The crate needs Rust 1.88 or newer. It reads a message with
 so what it calls a placeholder is what resolution calls one. Each change is
 tested on Rust 1.88 and on the current stable release, on Linux and Windows
 with and without the `cldr` feature, and built for `wasm32-unknown-unknown`
-without it; each release, before it is published, is tested on macOS too, on
-the current stable release with the feature.
+without it; each release, before it is published, is tested on macOS on Intel
+too, on the current stable release with the feature.
 
 ## The command line
 
