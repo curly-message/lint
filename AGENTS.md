@@ -110,12 +110,17 @@ JavaScript package, which runs the crate compiled to WebAssembly.
   axis Linux runs both ways (Rust with `cldr`); Linux and Windows run the
   whole matrix. A release's test run is the same. The build of each platform's
   command is no test, and in a release and by hand runs on both macOS
-  architectures.
-  A job GitHub never places ends cancelled with no runner and no step:
-  `rerun.yml` re-runs the failed jobs of a test or publish workflow's first
-  attempt once, where every job that neither succeeded nor was skipped is
-  such a job, and leaves alone a run with one that ran and a release whose
-  `release` job was reached.
+  architectures, as the tests of the packages that ship it do.
+- **`tests.yml` runs macOS on Intel**, `macos-15-intel`: GitHub places a job
+  there within minutes and often finds no machine for one on `macos-latest`,
+  which is Apple silicon, and a job cannot ask for whichever is free. GitHub
+  retires its Intel macOS in 2027, and the jobs move to Apple silicon before
+  that.
+- **A job GitHub never places is re-run once.** It ends cancelled with no
+  runner and no step: `rerun.yml` re-runs the failed jobs of a test or
+  publish workflow's first attempt once, where every job that neither
+  succeeded nor was skipped is such a job, and leaves alone a run with one
+  that ran and a release whose `release` job was reached.
 - Issues live in the family's
   [shared tracker](https://github.com/curly-message/spec/issues).
 
